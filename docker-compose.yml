@@ -29,7 +29,6 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      # Inside the compose network the DB is reachable as "postgres" on 5432
       ConnectionStrings__BookStoreDb: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-bookstore_db};Username=${POSTGRES_USER:-bookstore};Password=${POSTGRES_PASSWORD:-bookstore}"
     ports:
       - "8080:8080"
